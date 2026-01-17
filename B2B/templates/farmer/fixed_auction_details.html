@@ -1,0 +1,71 @@
+{% extends 'farmer/farmer_base.html' %}
+{% load static %}
+{% block content %}
+
+	<div class="breadcrumb-section breadcrumb-bg">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-8 offset-lg-2 text-center">
+					<div class="breadcrumb-text">
+						<h1>Auction Details</h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="container">
+		<table class="table table-bordered table-striped table-hover" style="background-color: #002633;margin-top:50px">
+			<tr>
+				<th class="success" style="color: white;">Customer Name</th>
+				<th class="success" style="color: white;">Address</th>
+				<th class="success" style="color: white;">Phone Number</th>
+				<th class="success" style="color: white;">Email</th>
+				<th class="success" style="color: white;">Payment Status</th>
+				<th class="success" style="color: white;">Auction Status</th>
+				<!-- <th class="success" style="color: white;">Order Tracking</th> -->
+			</tr>
+
+			<tr style="background-color:white;width: 700px;">
+				<td>{{ auction.customer.user.first_name }}</td>
+				<td>{{ auction.customer.address }}</td>
+				<td>{{ auction.customer.phonenumber }}</td>
+				<td>{{ auction.customer.user.email }}</td>
+
+				<!-- ✅ Payment Status -->
+				<td>
+					{% if auction.payment == "paid" %}
+						<span style="color: green; font-weight: bold;">Paid</span>
+					{% else %}
+						<span style="color: red; font-weight: bold;">Not Paid</span>
+					{% endif %}
+				</td>
+
+				<!-- ✅ Auction Status -->
+				<td>
+					{% if auction.status == "Approved" %}
+						<span style="color: green; font-weight: bold;">Approved</span>
+					{% elif auction.status == "Pending" %}
+						<span style="color: orange; font-weight: bold;">Pending</span>
+					{% else %}
+						<span style="color: red; font-weight: bold;">Rejected</span>
+					{% endif %}
+				</td>
+
+				<!-- ✅ Order Tracking -->
+				<!-- <td>
+					{% if auction.delivery_status == "Shipped" %}
+						<span style="color: blue; font-weight: bold;">Shipped</span>
+					{% elif auction.delivery_status == "Delivered" %}
+						<span style="color: green; font-weight: bold;">Delivered</span>
+					{% else %}
+						<span style="color: gray; font-weight: bold;">Processing</span>
+					{% endif %}
+				</td> -->
+                <a href="javascript:history.back()" class="btn btn-secondary mt-3">⬅ Go Back</a>
+
+			</tr>
+		</table>
+	</div>
+
+{% endblock %}

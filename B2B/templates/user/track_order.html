@@ -1,0 +1,41 @@
+{% extends 'user/user_base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="breadcrumb-section breadcrumb-bg">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2 text-center">
+                <div class="breadcrumb-text">
+                    <h1>Track My Order</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <table class="table table-bordered table-striped table-hover" style="background-color: #002633;margin-top:50px">
+        <th class="success" style="color: white;">Order ID</th>
+        <th class="success" style="color: white;">Product Name</th>
+        <th class="success" style="color: white;">Delivery Status</th>
+
+        {% for i in orders %}
+        <tr style="background-color:white;width: 700px;">
+            <td>{{ i.id }}</td>
+            <td>{{ i.product_name }}</td>
+            <td>
+                {% if i.delivery_status == "Processing" %}
+                    <span style="color: orange;">Processing</span>
+                {% elif i.delivery_status == "Shipped" %}
+                    <span style="color: blue;">Shipped</span>
+                {% elif i.delivery_status == "Delivered" %}
+                    <span style="color: green;">Delivered</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

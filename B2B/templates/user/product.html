@@ -1,0 +1,121 @@
+{% extends 'user/user_base.html' %}
+{% load static %}
+{% block content %}
+    {% if message %}
+        <script>
+            alert("{{ message }}");
+        </script>
+    {% endif %}
+
+    <!-- breadcrumb-section -->
+    <div class="breadcrumb-section breadcrumb-bg">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 offset-lg-2 text-center">
+                    <div class="breadcrumb-text">
+                        <h1>Products</h1>
+                    </div>
+                    <br>
+                    <br>
+                    <br>
+                                        <!-- Search Bar -->
+                    <div class="container mt-4">
+                        <form method="GET" action="{% url 'product_list' %}">
+                            <div class="input-group mb-3">
+                                <input type="text" name="q" class="form-control" placeholder="Search for products..." value="{{ request.GET.q }}">
+                                <button class="btn btn-primary" type="submit">Search</button>
+                            </div>
+                             <!-- ✅ Category Filter Dropdown -->
+        <label for="category_filter" style="color: white;">Filter by Category:</label>
+        <select name="category" id="category_filter" class="form-control">
+            <option value="">All Categories</option>
+            <option value="Vegetables" {% if request.GET.category == "Vegetables" %}selected{% endif %}>Vegetables</option>
+            <option value="Fruits" {% if request.GET.category == "Fruits" %}selected{% endif %}>Fruits</option>
+            <option value="Crops" {% if request.GET.category == "Crops" %}selected{% endif %}>Crops</option>
+            <option value="Dairy Products" {% if request.GET.category == "Dairy Products" %}selected{% endif %}>Dairy Products</option>
+            <option value="Spices" {% if request.GET.category == "Spices" %}selected{% endif %}>Spices</option>
+            <option value="Seeds" {% if request.GET.category == "Seeds" %}selected{% endif %}>Seeds</option>
+            <option value="Timber" {% if request.GET.category == "Timber" %}selected{% endif %}>Timber</option>
+            <option value="Medicinal Plants" {% if request.GET.category == "Medicinal Plants" %}selected{% endif %}>Medicinal Plants</option>
+            <!-- <option value="Seeds for Agriculture" {% if request.GET.category == "Seeds for Agriculture" %}selected{% endif %}>Seeds for Agriculture</option> -->
+        </select>
+
+        <button type="submit" class="btn btn-primary mt-2">Apply Filter</button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end breadcrumb section -->
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-info">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+    <!-- products -->
+    <div class="product-section mt-150 mb-150">
+        <div class="container">
+            <div class="row product-lists">
+                {% if view_pp %}
+                {% for dri in view_pp %}
+                    {% if not dri.is_hidden %}  <!-- ✅ Double check in template -->
+                    <div class="col-lg-4 col-md-6 text-center strawberry">
+                        <div class="single-product-item">
+                            <div class="product-image">
+                                <a href="single-product.html"><img src="{{ dri.image.url }}" alt=""></a>
+                            </div>
+                            <h3>{{ dri.name }}</h3>
+                            <p class="product-price"><span>Price</span> ₹{{ dri.price }} </p>
+                            
+                            {% if dri.status == 'available' %}
+                                <a href="{% url 'user:product_details' %}?id={{ dri.id }}" class="cart-btn">
+                                    <i class="fas fa-shopping-cart"></i> View Details
+                                </a>
+                            {% elif dri.status == 'sold' %}
+                                <a href="javascript:void(0);" onclick="alert('This item is already sold!');" 
+                                   class="cart-btn" disabled style="background-color: red; cursor: not-allowed;">
+                                    Sold Out
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endif %}
+                {% endfor %}
+            {% elif request.GET.q %}
+                <p class="text-center text-danger">No products found for "{{ request.GET.q }}".</p>
+            {% endif %}            
+            </div>
+        </div>
+    </div>
+    <!-- end products -->
+
+    <!-- logo carousel -->
+    <div class="logo-carousel-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="logo-carousel-inner">
+                        <div class="single-logo-item">
+                            <img src="{% static 'assets/img/company-logos/1.png' %}" alt="">
+                        </div>
+                        <div class="single-logo-item">
+                            <img src="{% static 'assets/img/company-logos/2.png' %}" alt="">
+                        </div>
+                        <div class="single-logo-item">
+                            <img src="{% static 'assets/img/company-logos/3.png' %}" alt="">
+                        </div>
+                        <div class="single-logo-item">
+                            <img src="{% static 'assets/img/company-logos/4.png' %}" alt="">
+                        </div>
+                        <div class="single-logo-item">
+                            <img src="{% static 'assets/img/company-logos/5.png' %}" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end logo carousel -->
+{% endblock %}

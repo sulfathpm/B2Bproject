@@ -1,0 +1,66 @@
+{% extends 'admin/admin_base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="breadcrumb-section breadcrumb-bg">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2 text-center">
+                <div class="breadcrumb-text">
+                    <h1>My Profile</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Profile Card -->
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg p-4" style="border-radius: 12px;">
+                <div class="card-body">
+                    <h2 class="text-center mb-4">Welcome, {{ user.first_name }}!</h2>
+                    
+                    <hr>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Email:</strong> {{ user.email }}</p>
+                            <p><strong>User Type:</strong> {{ user_type }}</p>
+                        </div>
+                        <div class="col-md-6 text-center">
+                            <img src="{% static 'assets/img/user-profile.png' %}" alt="Profile Image" 
+                                 class="img-fluid rounded-circle shadow" width="120">
+                        </div>
+                    </div>
+
+                    {% if user_type == "Farmer" %}
+                        <hr>
+                        <h4 class="text-primary">Farmer Details</h4>
+                        <p><strong>Name:</strong> {{ user.first_name }} {{ user.last_name }}</p>
+                        <p><strong>Email:</strong> {{ user.email }}</p>
+                        <p><strong>Phone:</strong> {{ profile_data.phonenumber }}</p>
+                        <p><strong>Address:</strong> {{ profile_data.address }}</p>
+
+                    {% elif user_type == "Customer" %}
+                        <hr>
+                        <h4 class="text-success">Customer Details</h4>
+                        <p><strong>Address:</strong> {{ profile_data.address }}</p>
+                        <p><strong>Phone:</strong> {{ profile_data.phonenumber }}</p>
+                    {% endif %}
+                    
+                    <hr>
+
+                    <div class="text-center">
+                        <a href="{% url 'edit_profile' %}" class="btn btn-primary">Edit Profile</a>
+                        <!-- <a href="{% url 'change_password' %}" class="btn btn-warning">Change Password</a> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %} 
+

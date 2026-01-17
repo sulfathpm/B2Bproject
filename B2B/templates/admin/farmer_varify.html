@@ -1,0 +1,94 @@
+ {% extends 'admin/admin_base.html' %}
+{% load static %}
+{% block content %}
+
+	<div class="breadcrumb-section breadcrumb-bg">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-8 offset-lg-2 text-center">
+					<div class="breadcrumb-text">
+<!--						<p>Get 24/7 Support</p>-->
+						<h1>Farmer verify </h1>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+        <div class="container">
+<!--            <div class="row">-->
+<!--                <div class="col-12">-->
+<!--                    <nav aria-label="breadcrumb">-->
+<!--                        <ol class="breadcrumb">-->
+<!--                            <li class="breadcrumb-item"><a href="#"><i class="fa fa-home"></i> Home</a></li>-->
+<!--                            <li class="breadcrumb-item active" aria-current="page">Payment</li>-->
+<!--                        </ol>-->
+<!--                    </nav>-->
+<!--                </div>-->
+<!--            </div>-->
+        </div>
+    </div>
+
+    <table class="table table-bordered table-striped table-hover" style="background-color: #002633;margin-top:50px">
+        <th class="success" style="color: white;">Farmer Name</th>
+        <th class="success" style="color: white;">Phone Number</th>
+        <th class="success" style="color: white;">Email</th>
+        <th class="success" style="color: white;">Address</th>
+        <th class="success" style="color: white;">Status</th>
+        <th class="success" style="color: white;">Action</th>
+    
+        {% for i in shop %}
+        <tr style="background-color:white;">
+            <td>{{ i.user.first_name }}</td>
+            <td>{{ i.phonenumber }}</td>
+            <td>{{ i.user.email }}</td>
+            <td>{{ i.address }}</td>
+    
+            <!-- ✅ Status Display -->
+            <td>
+                {% if i.status == "approved" %}
+                    <span style="color: green; font-weight: bold;">Approved</span>
+                {% elif i.status == "rejected" %}
+                    <span style="color: red; font-weight: bold;">Rejected</span>
+                {% else %}
+                    <span style="color: orange; font-weight: bold;">Pending</span>
+                {% endif %}
+            </td>
+    
+            <!-- ✅ Actions -->
+            <td>
+                {% if i.status == "pending" %}
+                    <a href="{% url 'approve' %}?id={{ i.user_id }}" class="btn btn-success">Approve</a>
+                    <a href="{% url 'reject' %}?id={{ i.user_id }}" class="btn btn-danger">Reject</a>
+                {% elif i.status == "approved" %}
+                    <button class="btn btn-secondary" disabled>Approved</button>
+                    <a href="{% url 'toggle_block' %}?id={{ i.user_id }}" class="btn {% if i.blocked %}btn-warning{% else %}btn-dark{% endif %}">
+                        {% if i.blocked %} Unblock {% else %} Block {% endif %}
+                    </a>
+                {% elif i.status == "rejected" %}
+                    <button class="btn btn-danger" disabled>Rejected</button>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+      <br>
+     <br>
+     <br>
+     <br>
+     <br>
+     <br>
+     <br>
+     <br>
+     <br>
+     <br>
+     <br>
+     <br>
+     <br>
+     <br>
+     <br>
+     <br>
+     <br>
+
+  {% endblock %}
